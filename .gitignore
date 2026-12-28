@@ -1,0 +1,26 @@
+# Dependencies (every package: root, app, server)
+node_modules/
+
+# Build output
+.next/
+out/
+dist/
+*.tsbuildinfo
+# tsc writes compiled JS next to the .ts source in server/
+server/**/*.js
+
+# Secrets: keep .env local, but commit a template
+.env*
+!.env.example
+
+# Local RAG data (Phase 3 vector DB + files you index)
+/data/
+
+# Logs
+*.log
+
+# OS / editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/

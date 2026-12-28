@@ -3,23 +3,24 @@
 This document tracks the development phases of the project.
 
 ## Phase 0: Environment Setup
-- [ ] Install and run [Ollama](https://ollama.com/).
-- [ ] Pull a model (e.g., `ollama run llama3`).
-- [ ] Initialize a Next.js project with Tailwind CSS.
-- [ ] Install `ai` (Vercel AI SDK) and `ollama` packages.
+- [x] Install and run [Ollama](https://ollama.com/).
+- [x] Pull a model (e.g., `ollama run llama3` or `gemma4`).
+- [x] Initialize a Next.js project with Tailwind CSS.
+- [x] Install `ai` (Vercel AI SDK) and `ollama` packages.
 
-## Phase 1: The "Hello World" of LLMs (Basic Chat)
-*Goal: Get a streaming chat interface working.*
-- [ ] Create a Next.js API route to communicate with Ollama.
-- [ ] Implement **Server-Sent Events (SSE)** for streaming text.
-- [ ] Build a frontend chat UI that handles the streaming state.
-- [ ] **Success Metric:** You can type a message and see the response appear word-by-word.
+## Phase 1: Real-time Streaming (WebSockets)
+*Goal: Establish a persistent connection for streaming LLM responses.*
+- [ ] Set up a dedicated **Node.js WebSocket Server**.
+- [ ] Build a frontend client to establish and maintain a persistent connection.
+- [ ] Integrate **Ollama Streaming** with the WebSocket server.
+- [ ] Implement a "typing" UI that updates as tokens are received.
+- [ ] **Success Metric:** You can type a message and see the response appear word-by-word over a persistent socket.
 
 ## Phase 2: Context Injection (File Handling)
 *Goal: Allow the model to "see" a specific file.*
 - [ ] Create a file upload/selection component.
 - [ ] Implement logic to read a `.txt` or `.md` file from the local system.
-- [ ] Append the file content to the system prompt.
+- [ ] Send file content as context through the WebSocket server.
 - [ ] **Success Metric:** The model can accurately summarize a file you just uploaded.
 
 **⚠️ Limitation Note:** This will fail if the file is too large (Context Window limit).
